@@ -3,6 +3,18 @@
 > **Use this when:** turning on (or rebuilding) Microsoft Entra Connect Sync in a tenant that already has cloud users, and users suddenly sign in as `@tenant.onmicrosoft.com`, objects fail with **AttributeValueMustBeUnique**, a synced user was deleted and restored as cloud-only, or domain controllers still list decommissioned partners.
 > **Platforms:** Active Directory (Windows Server 2016+), Microsoft Entra Connect Sync, Microsoft Entra ID / Microsoft 365, Microsoft Graph PowerShell · **Effort:** hours to 2 days · **Risk:** Medium (identity changes affect sign-in and mailboxes)
 
+**At a glance**
+
+```mermaid
+flowchart LR
+  AD["On-prem AD"] --> EC["Entra Connect Sync"]
+  EC --> T["Entra ID tenant<br/>with cloud users"]
+  EC -.-> M{"Match?"}
+  M -- "soft match<br/>UPN or SMTP" --> OK["Merged account"]
+  M -- "conflict" --> FIX["Hard match<br/>set ImmutableId"]
+  FIX --> OK
+```
+
 ## Contents
 - [Repository contents](#repository-contents)
 - [1. Overview & scope](#1-overview--scope)
