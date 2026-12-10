@@ -3,6 +3,13 @@
 > **Use this when:** turning on (or rebuilding) Microsoft Entra Connect Sync in a tenant that already has cloud users, and users suddenly sign in as `@tenant.onmicrosoft.com`, objects fail with **AttributeValueMustBeUnique**, a synced user was deleted and restored as cloud-only, or domain controllers still list decommissioned partners.
 > **Platforms:** Active Directory (Windows Server 2016+), Microsoft Entra Connect Sync, Microsoft Entra ID / Microsoft 365, Microsoft Graph PowerShell · **Effort:** hours to 2 days · **Risk:** Medium (identity changes affect sign-in and mailboxes)
 
+> [!NOTE]
+> **In plain words:** Entra Connect copies user accounts from the office directory to Microsoft 365. If people already have cloud accounts, it has to match each office account to the right cloud account. When the matching goes wrong, people suddenly sign in with odd addresses, or accounts fail with "value must be unique". This guide explains how the matching works and how to fix each error.
+>
+> **Who it helps:** Admins switching on or rebuilding directory sync.  
+> **What you end up with:** One correctly linked account per person, with sync running clean.  
+> **Real-world size:** A few hours to 2 days.
+
 **At a glance**
 
 ```mermaid
