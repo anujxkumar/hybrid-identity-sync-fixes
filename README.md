@@ -168,6 +168,15 @@ Symptoms: a new PDC doesn't show the RODC as a partner; `repadmin /syncall` erro
 - [ ] Entra Connect notification email updated (Entra admin center → Entra Connect)
 - [ ] Replication summary clean and saved
 
+## Symptoms and error messages this guide helps with
+
+If you searched for one of these, you're in the right place:
+
+- **Entra Connect sync error `AttributeValueMustBeUnique`**: Duplicate proxyAddresses or UPN between objects.
+- **Entra Connect `InvalidSoftMatch`**: An existing cloud object matches but can't be soft-matched.
+- **Duplicate proxy address prevents user sync to Microsoft 365**: Finding and fixing the conflicting object.
+- **How to hard match an on-prem user to an existing cloud user**: ImmutableId / sourceAnchor steps.
+
 ## References
 **Microsoft Learn**
 - [Entra Connect: existing tenant, hard and soft match](https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-install-existing-tenant)
